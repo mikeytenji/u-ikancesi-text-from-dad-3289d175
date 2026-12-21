@@ -1,14 +1,16 @@
 // Text From Dad — one short line, at most 160 characters.
-// The reply a dad sends back: blunt, cheap, and instantly recognizable.
-// Setup is the classic thermostat complaint; the punch turns the heating
-// bill into the kid's inheritance warming the driveway. The signed
-// sign-off is the authenticity beat: real dads sign their texts.
+// The reply a dad sends back: a conspiracy against mother, a disaster
+// understated to "a little", a hard deadline when she lands, and the
+// closing order that prices loyalty above towels. Every beat escalates
+// in plain dad voice, and the signed sign-off is the authenticity beat:
+// real dads sign their texts. No thermostat, tires, or dog — the three
+// most crowded tropes in the field are deliberately left to everyone else.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const line =
-  "Who touched the thermostat? It was set to 'we have blankets,' not 'heat the driveway with your inheritance.' - Dad";
+  "Don't tell your mother. I fixed the sink and only flooded the kitchen a little. She lands at six. Bring towels and loyalty. - Dad";
 
 // Guard the gate locally: one line, 1..160 characters, no control bytes.
 const chars = [...line];
@@ -21,6 +23,14 @@ const hasControl = chars.some((c) => {
 });
 if (hasControl) {
   throw new Error("entry line must be a single printable line");
+}
+// The dad voice depends on clean beats: a signed sign-off, no doubled
+// spaces, and no stray leading or trailing whitespace in the text.
+if (!line.endsWith(" - Dad")) {
+  throw new Error("entry line must end with the signed sign-off");
+}
+if (line.includes("  ") || line !== line.trim()) {
+  throw new Error("entry line must have single spaces and no outer padding");
 }
 
 // Absolute-safe output dir: an absolute MAKEFUN_OUTPUT_DIR is used as-is,
