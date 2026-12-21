@@ -9,6 +9,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+// Beat by beat, the text earns its laugh in four short moves. First the
+// secrecy pact, which makes the kid an accomplice before anything has
+// even gone wrong. Then the confession, with the flood shrunk to "a
+// little" the way dads shrink every household catastrophe they caused.
+// Then the clock: mother lands at six, so the joke gains a deadline and
+// the kid gains a job. Last, the shopping list that is not really about
+// towels at all, because loyalty is the actual thing being ordered.
 const line =
   "Don't tell your mother. I fixed the sink and only flooded the kitchen a little. She lands at six. Bring towels and loyalty. - Dad";
 
@@ -31,6 +38,15 @@ if (!line.endsWith(" - Dad")) {
 }
 if (line.includes("  ") || line !== line.trim()) {
   throw new Error("entry line must have single spaces and no outer padding");
+}
+// Four beats means four sentences before the sign-off; if a future edit
+// merges or drops one, the escalation rhythm is gone, so fail loudly.
+const sentences = line
+  .slice(0, line.length - " - Dad".length)
+  .split(". ")
+  .filter((part) => part.length > 0);
+if (sentences.length !== 4) {
+  throw new Error("entry line must keep its four beats, got " + sentences.length);
 }
 
 // Absolute-safe output dir: an absolute MAKEFUN_OUTPUT_DIR is used as-is,
